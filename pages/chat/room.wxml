@@ -1,0 +1,131 @@
+<view class="page room">
+  <nav-bar>
+    <view slot="left" class="back" bindtap="goBack">
+      <view class="back-arrow"></view>
+      <text>返回</text>
+    </view>
+    <view slot="right" class="new-chat" bindtap="newChat">
+      <image class="new-chat-icon" src="/assets/new-chat.png" mode="aspectFit" />
+    </view>
+  </nav-bar>
+
+  <scroll-view
+    class="thread"
+    scroll-y
+    enhanced
+    show-scrollbar="{{false}}"
+    scroll-into-view="{{anchor}}"
+    scroll-into-view-alignment="end"
+    scroll-with-animation="{{!streaming}}"
+    lower-threshold="80"
+    bindscroll="onThreadScroll"
+    bindscrolltolower="onThreadBottom"
+    bindtouchstart="onThreadTouch"
+  >
+    <view class="empty-room" wx:if="{{!messages.length}}">
+      <view class="empty-mark">✦</view>
+      <view class="empty-title">想从哪里开始？</view>
+      <view class="empty-desc">{{cap.desc}}</view>
+      <view class="tags">
+        <view class="chip" wx:for="{{cap.tags}}" wx:key="*this">{{item}}</view>
+      </view>
+      <view class="hints">
+        <view
+          class="hint"
+          wx:for="{{cap.suggestions}}"
+          wx:key="*this"
+          data-text="{{item}}"
+          bindtap="useSuggestion"
+        >
+          <text>{{item}}</text>
+          <text class="hint-arrow">→</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="message-list" wx:else>
+      <view
+        class="message {{item.role}}"
+        wx:for="{{messages}}"
+        wx:key="id"
+        id="m-{{item.id}}"
+      >
+        <block wx:if="{{item.role === 'user'}}">
+          <view class="bubble">
+            <image
+              wx:for="{{item.images}}"
+              wx:for-item="img"
+              wx:key="path"
+              class="user-image"
+              src="{{img.path}}"
+              mode="aspectFill"
+              data-src="{{img.path}}"
+              bindtap="previewMsgImage"
+            />
+            <text wx:if="{{item.content}}" user-select>{{item.content}}</text>
+          </view>
+        </block>
+        <block wx:else>
+          <view class="assistant-label">造映AI</view>
+          <thinking-block text="{{item.thinking}}" streaming="{{item.streaming}}" />
+          <md-rich wx:if="{{item.content}}" markdown="{{item.content}}" />
+          <view class="message-error" wx:if="{{item.error}}">{{item.error}}</view>
+          <view
+            class="stream-cursor"
+            wx:if="{{item.streaming && !item.content && !item.thinking}}"
+          ></view>
+        </block>
+      </view>
+    </view>
+    <view id="thread-end" class="thread-tail"></view>
+    <view id="thread-end-pin" class="thread-tail"></view>
+  </scroll-view>
+
+  <view class="attachments" wx:if="{{attaches.length}}">
+    <view class="attachment" wx:for="{{attaches}}" wx:key="path">
+      <image src="{{item.path}}" mode="aspectFill" data-i="{{index}}" bindtap="previewAttach" />
+      <view class="attachment-remove" data-i="{{index}}" catchtap="removeAttach">×</view>
+    </view>
+  </view>
+
+  <view class="model-bar">
+    <view class="model-pick" bindtap="openSheet">
+      <text class="model-name">{{cap.name}}</text>
+      <text class="model-caret">▾</text>
+    </view>
+  </view>
+
+  <composer
+    variant="chat"
+    placeholder="给造映AI发送消息"
+    value="{{input}}"
+    thinking="{{thinking}}"
+    busy="{{streaming}}"
+    bind:change="onInput"
+    bind:plus="addImage"
+    bind:think="toggleThink"
+    bind:action="send"
+    bind:keyboardheightchange="onComposerKeyboard"
+  />
+
+  <view class="mask" wx:if="{{sheetOpen}}" bindtap="closeSheet">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-caption">选择能力</view>
+      <view
+        class="option {{item.id === cap.id ? 'on' : ''}}"
+        wx:for="{{caps}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="pickCap"
+      >
+        <view class="option-dot"></view>
+        <view class="option-copy">
+          <view class="option-name">{{item.name}}</view>
+          <view class="option-hint">{{item.hint}}</view>
+        </view>
+        <view class="option-check" wx:if="{{item.id === cap.id}}">✓</view>
+      </view>
+      <view class="sheet-cancel" bindtap="closeSheet">取消</view>
+    </view>
+  </view>
+</view>

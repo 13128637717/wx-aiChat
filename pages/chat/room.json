@@ -1,0 +1,11 @@
+{
+  "navigationStyle": "custom",
+  "backgroundColor": "#FFFFFF",
+  "disableScroll": true,
+  "usingComponents": {
+    "nav-bar": "/components/nav-bar/nav-bar",
+    "md-rich": "/components/md-rich/md-rich",
+    "thinking-block": "/components/thinking-block/thinking-block",
+    "composer": "/components/composer/composer"
+  }
+}

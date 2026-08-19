@@ -1,0 +1,103 @@
+<view class="page studio">
+  <nav-bar>
+    <view slot="left" class="nav-title" style="letter-spacing: 6rpx;">生图</view>
+    <view slot="right" class="header-actions">
+      <view class="icon-button" bindtap="openWorks">
+        <view class="history-glyph"></view>
+      </view>
+      <view class="icon-button" bindtap="newSession">
+        <image class="new-chat-icon" src="/assets/new-chat.png" mode="aspectFit" />
+      </view>
+    </view>
+  </nav-bar>
+
+  <view class="stage">
+    <view class="frame {{generating ? 'live' : ''}}" style="width: {{frameW}}px; height: {{frameH}}px;">
+      <view class="idle" wx:if="{{!resultUrl && !error && !generating}}">
+        <view class="idle-title">描述画面，生成</view>
+        <view class="idle-chips">
+          <text class="chip" wx:for="{{idleChips}}" wx:key="*this">{{item}}</text>
+        </view>
+      </view>
+      <image
+        wx:if="{{resultUrl}}"
+        class="fill"
+        src="{{resultUrl}}"
+        mode="aspectFill"
+        bindtap="preview"
+        bindlongpress="saveResult"
+      />
+      <view class="overlay" wx:if="{{generating}}">
+        <view class="progress-ring indeterminate">
+          <view class="progress-core"></view>
+        </view>
+        <view class="progress-hint">生成中</view>
+      </view>
+      <view class="overlay" wx:elif="{{error && !generating}}">
+        <view class="fail-text">{{error}}</view>
+        <view class="retry" bindtap="retry">重试</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="film" wx:if="{{recent.length}}">
+    <view class="film-label">最近</view>
+    <scroll-view class="chip-scroll" scroll-x>
+      <view
+        class="film-item {{currentId === item.id ? 'on' : ''}}"
+        wx:for="{{recent}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="pickRecent"
+      >
+        <image src="{{item.url}}" mode="aspectFill" />
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="params">
+    <view class="param-row">
+      <view class="param-k">比例</view>
+      <scroll-view class="param-v chip-scroll" scroll-x>
+        <view
+          class="chip {{ratio === item ? 'on' : ''}}"
+          wx:for="{{ratios}}"
+          wx:key="*this"
+          data-v="{{item}}"
+          bindtap="setRatio"
+        >{{item}}</view>
+      </scroll-view>
+    </view>
+    <view class="param-row">
+      <view class="param-k">清晰</view>
+      <scroll-view class="param-v chip-scroll" scroll-x>
+        <view
+          class="chip {{size === item ? 'on' : ''}}"
+          wx:for="{{sizes}}"
+          wx:key="*this"
+          data-v="{{item}}"
+          bindtap="setSize"
+        >{{item}}</view>
+      </scroll-view>
+    </view>
+    <view class="param-row">
+      <view class="param-k">参考</view>
+      <view class="param-v refs">
+        <view class="ref-add" bindtap="addRef">+</view>
+        <view class="ref-thumb" wx:for="{{refs}}" wx:key="path">
+          <image src="{{item.path}}" mode="aspectFill" />
+          <view class="ref-x" data-i="{{index}}" catchtap="removeRef">×</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <composer
+    variant="create"
+    placeholder="描述你想看到的画面…"
+    value="{{prompt}}"
+    busy="{{generating}}"
+    bind:change="onPrompt"
+    bind:action="action"
+  />
+</view>

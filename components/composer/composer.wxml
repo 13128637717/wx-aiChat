@@ -1,0 +1,49 @@
+<view class="bar" style="{{keyboardHeight ? 'padding-bottom: ' + keyboardHeight + 'px;' : ''}}">
+  <view class="panel">
+    <textarea
+      class="input"
+      value="{{value}}"
+      placeholder="{{placeholder}}"
+      placeholder-class="ph"
+      maxlength="2000"
+      auto-height
+      adjust-position="{{false}}"
+      bindinput="onInput"
+      bindkeyboardheightchange="onKeyboardHeightChange"
+      bindconfirm="onConfirm"
+      confirm-type="send"
+      confirm-hold="{{true}}"
+      disable-default-padding
+    />
+    <view class="tools">
+      <view
+        class="think {{thinking ? 'on' : ''}}"
+        wx:if="{{variant === 'chat'}}"
+        bindtap="onThink"
+      >
+        <view class="think-icon"></view>
+        <text>深度思考</text>
+      </view>
+      <view wx:else></view>
+      <view class="tools-right">
+        <view class="clip" wx:if="{{variant === 'chat'}}" bindtap="onPlus">
+          <view class="clip-wire">
+            <view class="clip-loop"></view>
+          </view>
+        </view>
+        <view
+          class="send {{busy ? 'stop' : ''}} {{disabled && !busy ? 'dim' : ''}}"
+          bindtap="onAction"
+        >
+          <view wx:if="{{busy}}" class="send-stop"></view>
+          <image
+            wx:else
+            class="send-arrow"
+            src="/assets/send-arrow.png"
+            mode="aspectFit"
+          />
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

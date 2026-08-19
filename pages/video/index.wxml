@@ -1,0 +1,157 @@
+<view class="page studio">
+  <nav-bar>
+    <view slot="left" class="nav-title" style="letter-spacing: 6rpx;">生视频</view>
+    <view slot="right" class="header-actions">
+      <view class="icon-button" bindtap="openWorks">
+        <view class="history-glyph"></view>
+      </view>
+      <view class="icon-button" bindtap="newSession">
+        <image class="new-chat-icon" src="/assets/new-chat.png" mode="aspectFit" />
+      </view>
+    </view>
+  </nav-bar>
+
+  <view class="stage">
+    <view class="frame {{generating ? 'live' : ''}}" style="width: {{frameW}}px; height: {{frameH}}px;">
+      <view class="idle" wx:if="{{!resultUrl && !error && !generating}}">
+        <view class="idle-title">写下镜头，生成影片</view>
+        <view class="idle-chips">
+          <text class="chip" wx:for="{{idleChips}}" wx:key="*this">{{item}}</text>
+        </view>
+      </view>
+      <video
+        wx:if="{{resultUrl}}"
+        class="fill"
+        id="player"
+        src="{{resultUrl}}"
+        autoplay
+        loop
+        muted
+        show-fullscreen-btn
+        object-fit="cover"
+        bindtap="enterFullscreen"
+        bindlongpress="saveResult"
+      />
+      <view class="overlay" wx:if="{{generating}}">
+        <view
+          class="progress-ring"
+          style="background: conic-gradient(#4C8DFF {{progress}}%, #DCE9FF 0);"
+        >
+          <view class="progress-core">{{progress}}%</view>
+        </view>
+        <view class="progress-hint">{{statusText}}</view>
+      </view>
+      <view class="overlay" wx:elif="{{error && !generating}}">
+        <view class="fail-text">{{error}}</view>
+        <view class="retry" bindtap="retry">重试</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="film" wx:if="{{recent.length}}">
+    <view class="film-label">最近</view>
+    <scroll-view class="chip-scroll" scroll-x>
+      <view
+        class="film-item {{currentId === item.id ? 'on' : ''}}"
+        wx:for="{{recent}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="pickRecent"
+      >
+        <image
+          wx:if="{{item.poster || item.imagePath}}"
+          src="{{item.poster || item.imagePath}}"
+          mode="aspectFill"
+        />
+        <video
+          wx:elif="{{item.url && !generating && index === 0}}"
+          src="{{item.url}}"
+          object-fit="cover"
+          muted
+          autoplay
+          loop
+          initial-time="0.1"
+          controls="{{false}}"
+          show-center-play-btn="{{false}}"
+          show-mute-btn="{{false}}"
+          show-play-btn="{{false}}"
+          show-fullscreen-btn="{{false}}"
+          enable-progress-gesture="{{false}}"
+          enable-play-gesture="{{false}}"
+        />
+        <view wx:else class="film-ph">▶</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="params">
+    <view class="param-row">
+      <view class="param-k">方式</view>
+      <view class="param-v refs">
+        <view
+          class="chip {{mode === item.id ? 'on' : ''}}"
+          wx:for="{{modes}}"
+          wx:key="id"
+          data-v="{{item.id}}"
+          bindtap="setMode"
+        >{{item.label}}</view>
+      </view>
+    </view>
+    <view class="param-row">
+      <view class="param-k">时长</view>
+      <scroll-view class="param-v chip-scroll" scroll-x>
+        <view
+          class="chip {{seconds === item.seconds ? 'on' : ''}}"
+          wx:for="{{durations}}"
+          wx:key="seconds"
+          data-v="{{item.seconds}}"
+          bindtap="setDuration"
+        >{{item.label}}</view>
+      </scroll-view>
+    </view>
+    <view class="param-row">
+      <view class="param-k">画幅</view>
+      <scroll-view class="param-v chip-scroll" scroll-x>
+        <view
+          class="chip {{ratio === item.ratio ? 'on' : ''}}"
+          wx:for="{{ratios}}"
+          wx:key="ratio"
+          data-v="{{item.ratio}}"
+          bindtap="setRatio"
+        >{{item.ratio}}</view>
+      </scroll-view>
+    </view>
+    <view class="hint-line">{{ratioHint}}</view>
+    <view class="param-row" wx:if="{{mode === 'image'}}">
+      <view class="param-k">首帧</view>
+      <view class="param-v refs">
+        <view class="ref-add" wx:if="{{!firstFrame}}" bindtap="addFrame">+</view>
+        <view class="ref-thumb" wx:if="{{firstFrame}}">
+          <image src="{{firstFrame}}" mode="aspectFill" />
+          <view class="ref-x" catchtap="removeFrame">×</view>
+        </view>
+      </view>
+    </view>
+    <view class="param-row" wx:if="{{mode === 'keyframes'}}">
+      <view class="param-k">关键帧</view>
+      <view class="param-v refs">
+        <view class="ref-add" bindtap="addKeyframe">+</view>
+        <view class="ref-thumb" wx:for="{{keyframes}}" wx:key="*this">
+          <image src="{{item}}" mode="aspectFill" />
+          <view class="ref-n">{{index + 1}}</view>
+          <view class="ref-x" data-i="{{index}}" catchtap="removeKeyframe">×</view>
+        </view>
+        <view class="ref-hint">按添加顺序过渡，至少两张</view>
+      </view>
+    </view>
+  </view>
+
+  <composer
+    variant="create"
+    placeholder="{{promptPlaceholder}}"
+    value="{{prompt}}"
+    busy="{{generating}}"
+    bind:change="onPrompt"
+    bind:action="action"
+  />
+</view>

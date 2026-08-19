@@ -1,0 +1,10 @@
+<view class="think" wx:if="{{text}}">
+  <view class="head" bindtap="toggle">
+    <view class="gold {{streaming ? 'live' : ''}}"></view>
+    <text class="title">{{streaming ? '深度思考中' : '已深度思考'}}</text>
+    <text class="chev">{{open ? '▾' : '▸'}}</text>
+  </view>
+  <view class="body" wx:if="{{open}}">
+    <text class="body-text" user-select>{{text}}</text>
+  </view>
+</view>

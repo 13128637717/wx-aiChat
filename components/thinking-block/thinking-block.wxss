@@ -1,0 +1,59 @@
+.think {
+  margin: 0 0 16rpx;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  padding: 4rpx 0 8rpx;
+}
+
+.gold {
+  width: 2rpx;
+  height: 28rpx;
+  background: #4c8dff;
+  margin-right: 12rpx;
+  opacity: 0.85;
+  border-radius: 2rpx;
+}
+
+.gold.live {
+  animation: grow 1.2s ease-in-out infinite;
+}
+
+@keyframes grow {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scaleY(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+.title {
+  color: #7d8798;
+  font-size: 24rpx;
+  letter-spacing: 2rpx;
+}
+
+.chev {
+  margin-left: 10rpx;
+  color: #8a93a3;
+  font-size: 22rpx;
+}
+
+.body {
+  padding: 4rpx 0 8rpx 14rpx;
+  border-left: 1px solid rgba(76, 141, 255, 0.45);
+  margin-left: 1rpx;
+}
+
+.body-text {
+  color: #667184;
+  font-size: 24rpx;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}

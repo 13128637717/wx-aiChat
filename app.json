@@ -1,0 +1,49 @@
+{
+  "pages": [
+    "pages/chat/index",
+    "pages/chat/room",
+    "pages/image/index",
+    "pages/video/index",
+    "pages/works/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "造映AI",
+    "backgroundColor": "#F4F6FA",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#8A93A3",
+    "selectedColor": "#4C8DFF",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/chat/index",
+        "text": "对话",
+        "iconPath": "assets/tab/chat.png",
+        "selectedIconPath": "assets/tab/chat-active.png"
+      },
+      {
+        "pagePath": "pages/image/index",
+        "text": "生图",
+        "iconPath": "assets/tab/image.png",
+        "selectedIconPath": "assets/tab/image-active.png"
+      },
+      {
+        "pagePath": "pages/video/index",
+        "text": "生视频",
+        "iconPath": "assets/tab/video.png",
+        "selectedIconPath": "assets/tab/video-active.png"
+      }
+    ]
+  },
+  "networkTimeout": {
+    "request": 180000,
+    "downloadFile": 180000
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

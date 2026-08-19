@@ -1,0 +1,7 @@
+.md {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  word-break: break-word;
+  color: #1a1d23;
+}

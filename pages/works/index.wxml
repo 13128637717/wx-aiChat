@@ -1,0 +1,31 @@
+<view class="page hist">
+  <nav-bar>
+    <view slot="left" class="nav-btn" bindtap="onBack">返回</view>
+    <view slot="center" class="nav-title">{{title}}</view>
+  </nav-bar>
+  <scroll-view class="list" scroll-y>
+    <view class="empty" wx:if="{{!list.length}}">还没有作品</view>
+    <view
+      class="row {{openId === item.id ? 'open' : ''}}"
+      wx:for="{{list}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtouchstart="onStart"
+      bindtouchend="onEnd"
+    >
+      <view class="cell work" data-id="{{item.id}}" bindtap="open">
+        <image wx:if="{{item.thumb && kind === 'image'}}" class="thumb" src="{{item.thumb}}" mode="aspectFill" />
+        <view wx:elif="{{kind === 'video'}}" class="thumb v">▶</view>
+        <view class="body">
+          <view class="title">{{item.prompt}}</view>
+          <view class="meta">
+            <text class="{{item.failed ? 'bad' : ''}}">{{item.status}}</text>
+            <text class="time">{{item.time}}</text>
+          </view>
+        </view>
+        <view class="refresh" wx:if="{{item.canRefresh}}" data-id="{{item.id}}" catchtap="refresh">刷新</view>
+      </view>
+      <view class="del" data-id="{{item.id}}" catchtap="remove">删除</view>
+    </view>
+  </scroll-view>
+</view>

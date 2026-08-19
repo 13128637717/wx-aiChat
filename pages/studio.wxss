@@ -1,0 +1,368 @@
+.studio {
+  height: 100vh;
+  background: #f4f6fa;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  flex-shrink: 0;
+}
+
+.icon-button {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1a1d23;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid #e6ebf3;
+  box-sizing: border-box;
+}
+
+.history-glyph {
+  position: relative;
+  width: 28rpx;
+  height: 28rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.history-glyph::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 3rpx;
+  height: 8rpx;
+  margin-left: -1.5rpx;
+  margin-top: -8rpx;
+  background: currentColor;
+  border-radius: 2rpx;
+}
+
+.history-glyph::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7rpx;
+  height: 3rpx;
+  margin-top: -1.5rpx;
+  background: currentColor;
+  border-radius: 2rpx;
+}
+
+.stage {
+  flex: 1;
+  height: 0;
+  padding: 18rpx 28rpx 8rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.frame {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(76, 141, 255, 0.48);
+  border-radius: 30rpx;
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(rgba(76, 141, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(76, 141, 255, 0.035) 1px, transparent 1px);
+  background-size: 28rpx 28rpx;
+  box-shadow: 0 18rpx 44rpx rgba(42, 73, 122, 0.1);
+}
+
+.frame::after {
+  content: '';
+  position: absolute;
+  left: 18rpx;
+  top: 18rpx;
+  width: 28rpx;
+  height: 28rpx;
+  border-left: 2rpx solid rgba(76, 141, 255, 0.45);
+  border-top: 2rpx solid rgba(76, 141, 255, 0.45);
+  pointer-events: none;
+}
+
+.frame.live {
+  animation: breathe 1.8s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    border-color: rgba(76, 141, 255, 0.28);
+    box-shadow: 0 18rpx 44rpx rgba(42, 73, 122, 0.08);
+  }
+  50% {
+    border-color: rgba(76, 141, 255, 0.95);
+    box-shadow: 0 18rpx 48rpx rgba(76, 141, 255, 0.2);
+  }
+}
+
+.idle {
+  position: relative;
+  z-index: 1;
+  padding: 28rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.idle::before {
+  content: '✦';
+  width: 70rpx;
+  height: 70rpx;
+  margin-bottom: 22rpx;
+  border-radius: 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: linear-gradient(145deg, #68adff, #4c80f6);
+  box-shadow: 0 12rpx 26rpx rgba(76, 141, 255, 0.2);
+  font-size: 30rpx;
+}
+
+.idle-title {
+  color: #1a1d23;
+  font-size: 28rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+  margin-bottom: 20rpx;
+}
+
+.idle-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10rpx;
+}
+
+.fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 28rpx;
+}
+
+.overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28rpx;
+  box-sizing: border-box;
+  border-radius: 28rpx;
+  background: rgba(248, 251, 255, 0.88);
+}
+
+.fail-text {
+  color: #db4e69;
+  font-size: 25rpx;
+  line-height: 1.5;
+  text-align: center;
+  margin-bottom: 20rpx;
+}
+
+.retry {
+  padding: 10rpx 30rpx;
+  border-radius: 999rpx;
+  color: #ffffff;
+  background: #4c8dff;
+  font-size: 24rpx;
+}
+
+.progress-ring {
+  width: 128rpx;
+  height: 128rpx;
+  padding: 9rpx;
+  border-radius: 50%;
+  box-sizing: border-box;
+  background: #dce9ff;
+  box-shadow: 0 12rpx 28rpx rgba(76, 141, 255, 0.18);
+}
+
+.progress-core {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4c8dff;
+  background: #f8fbff;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.progress-hint {
+  color: #748094;
+  font-size: 24rpx;
+  margin-top: 8rpx;
+}
+
+.progress-ring.indeterminate {
+  background: conic-gradient(#4c8dff 0 90deg, #dce9ff 90deg);
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.film {
+  flex-shrink: 0;
+  padding: 10rpx 24rpx 4rpx;
+  background: #f4f6fa;
+}
+
+.film-label {
+  color: #8a93a3;
+  font-size: 21rpx;
+  margin-bottom: 7rpx;
+}
+
+.film-item {
+  position: relative;
+  display: inline-block;
+  width: 86rpx;
+  height: 86rpx;
+  margin-right: 12rpx;
+  overflow: hidden;
+  border-radius: 14rpx;
+  border: 2rpx solid transparent;
+  box-sizing: border-box;
+  vertical-align: top;
+  background: #ffffff;
+}
+
+.film-item.on {
+  border-color: #4c8dff;
+  box-shadow: 0 6rpx 16rpx rgba(76, 141, 255, 0.16);
+}
+
+.film-item image,
+.film-item video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.film-ph {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4c8dff;
+  background: linear-gradient(145deg, #edf4ff, #ffffff);
+  font-size: 25rpx;
+}
+
+.params {
+  flex-shrink: 0;
+  padding: 10rpx 24rpx 5rpx;
+  background: #ffffff;
+  border-top: 1px solid #e9edf4;
+}
+
+.param-row {
+  min-height: 56rpx;
+  margin-bottom: 8rpx;
+  display: flex;
+  align-items: center;
+}
+
+.param-k {
+  width: 72rpx;
+  color: #8a93a3;
+  font-size: 24rpx;
+  flex-shrink: 0;
+}
+
+.param-v {
+  flex: 1;
+  width: 0;
+}
+
+.chip-scroll {
+  white-space: nowrap;
+}
+
+.params .chip {
+  margin-right: 10rpx;
+  font-size: 24rpx;
+}
+
+.hint-line {
+  padding: 0 0 8rpx 72rpx;
+  color: #9aa3b1;
+  font-size: 20rpx;
+}
+
+.refs {
+  display: flex;
+  align-items: center;
+}
+
+.ref-add {
+  width: 64rpx;
+  height: 64rpx;
+  margin-right: 12rpx;
+  border-radius: 14rpx;
+  border: 1px solid rgba(76, 141, 255, 0.42);
+  color: #4c8dff;
+  background: #edf4ff;
+  text-align: center;
+  line-height: 60rpx;
+  font-size: 36rpx;
+}
+
+.ref-thumb {
+  position: relative;
+  width: 64rpx;
+  height: 64rpx;
+  margin-right: 12rpx;
+}
+
+.ref-thumb image {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 14rpx;
+  border: 1px solid #4c8dff;
+}
+
+.ref-x {
+  position: absolute;
+  top: -10rpx;
+  right: -10rpx;
+  width: 28rpx;
+  height: 28rpx;
+  border-radius: 50%;
+  color: #ffffff;
+  background: #657083;
+  font-size: 20rpx;
+  text-align: center;
+  line-height: 26rpx;
+}

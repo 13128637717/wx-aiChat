@@ -1,0 +1,124 @@
+<view class="page home">
+  <view class="top" style="padding-top: {{statusBarHeight}}px; padding-right: {{menuRight}}px;">
+    <view class="brand-row">
+      <view class="brand">
+        <view class="brand-name">造映AI</view>
+        <view class="brand-sub">智能对话，答你所问</view>
+      </view>
+      <view class="header-actions" style="height: {{innerHeight}}px;">
+        <view class="icon-button" bindtap="toggleSearch">
+          <view class="search-glyph"></view>
+        </view>
+        <view class="icon-button" bindtap="newChat">
+          <image class="new-chat-icon" src="/assets/new-chat.png" mode="aspectFit" />
+        </view>
+      </view>
+    </view>
+
+    <view class="search-panel" wx:if="{{searchOpen}}">
+      <view class="search-small"></view>
+      <input
+        class="search-input"
+        value="{{query}}"
+        placeholder="搜索标题或对话摘要"
+        placeholder-class="search-placeholder"
+        focus
+        bindinput="onSearch"
+      />
+      <view class="search-clear" wx:if="{{query}}" bindtap="clearSearch">清除</view>
+    </view>
+  </view>
+
+  <scroll-view class="content" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="hero">
+      <view class="hero-copy">
+        <view class="hero-title">你好，我是你的</view>
+        <view class="hero-title">AI助手</view>
+        <view class="hero-subtitle">有什么可以帮你的吗？</view>
+        <view class="hero-button" bindtap="newChat">
+          <text>开始新对话</text>
+          <text class="hero-arrow">→</text>
+        </view>
+      </view>
+      <view class="hero-orbit"></view>
+      <image class="hero-bot" src="/assets/hero-bot.png" mode="aspectFit" />
+    </view>
+
+    <scroll-view class="compact-abilities" wx:if="{{hasHistory}}" scroll-x show-scrollbar="{{false}}">
+      <view class="compact-track">
+        <view class="ability-chip" wx:for="{{cap.tags}}" wx:key="*this">{{item}}</view>
+      </view>
+    </scroll-view>
+
+    <view class="ability-panel" wx:else>
+      <view class="ability-heading">
+        <text>{{cap.name}}</text>
+        <text class="ability-desc">{{cap.desc}}</text>
+      </view>
+      <view class="ability-grid">
+        <view class="ability-chip" wx:for="{{cap.tags}}" wx:key="*this">{{item}}</view>
+      </view>
+      <view class="suggestions">
+        <view
+          class="suggestion"
+          wx:for="{{cap.suggestions}}"
+          wx:key="*this"
+          data-text="{{item}}"
+          bindtap="useSuggestion"
+        >
+          <text>{{item}}</text>
+          <text class="suggestion-arrow">→</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-head">
+      <view class="section-title">对话历史</view>
+      <view class="edit {{editing ? 'active' : ''}}" bindtap="toggleEdit">
+        {{editing ? '完成' : '编辑'}}
+      </view>
+    </view>
+
+    <view class="history-list" wx:if="{{visibleHistory.length}}">
+      <view
+        class="history-swipe {{openId === item.id ? 'open' : ''}}"
+        wx:for="{{visibleHistory}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtouchstart="onSwipeStart"
+        bindtouchend="onSwipeEnd"
+      >
+        <view class="history-row" data-id="{{item.id}}" bindtap="openConversation">
+          <view class="history-badge {{item.tone}}">{{item.badge}}</view>
+          <view class="history-copy">
+            <view class="history-title">{{item.title}}</view>
+            <view class="history-summary">{{item.summary}}</view>
+          </view>
+          <view class="history-side">
+            <view class="history-time">{{item.displayTime}}</view>
+            <view
+              class="delete-button"
+              wx:if="{{editing}}"
+              data-id="{{item.id}}"
+              catchtap="removeConversation"
+            >删除</view>
+          </view>
+        </view>
+        <view
+          class="history-swipe-del"
+          data-id="{{item.id}}"
+          catchtap="removeConversation"
+        >删除</view>
+      </view>
+    </view>
+
+    <view class="empty-history" wx:elif="{{hasHistory && query}}">
+      没有找到相关对话
+    </view>
+    <view class="empty-history" wx:else>
+      还没有对话，点上面开始
+    </view>
+
+    <view class="bottom-space"></view>
+  </scroll-view>
+</view>

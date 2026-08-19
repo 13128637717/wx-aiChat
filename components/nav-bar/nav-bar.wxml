@@ -1,0 +1,13 @@
+<view class="nav" style="padding-top: {{statusBarHeight}}px;">
+  <view class="inner" style="height: {{innerHeight}}px; padding-right: {{menuRight}}px;">
+    <view class="side left">
+      <slot name="left"></slot>
+    </view>
+    <view class="center {{centerTap ? 'tap' : ''}}" bindtap="onCenter">
+      <slot name="center"></slot>
+    </view>
+    <view class="side right">
+      <slot name="right"></slot>
+    </view>
+  </view>
+</view>

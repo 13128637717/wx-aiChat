@@ -1,0 +1,9 @@
+{
+  "desc": "造映AI",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}
